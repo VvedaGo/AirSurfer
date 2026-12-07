@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Barrier : MonoBehaviour
+public sealed class Barrier : MonoBehaviour
 {
 
 }

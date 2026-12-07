@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Finish : MonoBehaviour
+public sealed class Finish : MonoBehaviour
 {
 
 }

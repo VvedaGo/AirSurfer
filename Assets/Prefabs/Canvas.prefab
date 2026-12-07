@@ -471,7 +471,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: GameManager, AirSurfer.Runtime
         m_MethodName: OpenNextLevel
         m_Mode: 1
         m_Arguments:
@@ -818,7 +818,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: GameManager, AirSurfer.Runtime
         m_MethodName: RefreshLevel
         m_Mode: 1
         m_Arguments:
@@ -1165,7 +1165,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 4796479063558973523}
   m_FillRect: {fileID: 4796479064058466022}
   m_HandleRect: {fileID: 4796479063558973522}

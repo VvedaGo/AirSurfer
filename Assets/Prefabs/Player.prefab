@@ -131,8 +131,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c55a65e152e94ba48a0c9f113fe25ac8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  activeFinger: 0
-  changedHeight: 0
   _boardPref: {fileID: 1772537845571538618, guid: 662747f2d64fd054eafc2791214d1e4e, type: 3}
   _boardParent: {fileID: 4540666289721378530}
   _legPos: {fileID: 4540666290175226777}

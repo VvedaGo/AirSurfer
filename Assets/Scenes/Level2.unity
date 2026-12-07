@@ -4062,10 +4062,6 @@ PrefabInstance:
       propertyPath: _gameManager
       value: 
       objectReference: {fileID: 1679681676}
-    - target: {fileID: 4540666289719004816, guid: 856a9e93ce495e0478afad84364f10cd, type: 3}
-      propertyPath: _uiController
-      value: 
-      objectReference: {fileID: 1468646341}
     - target: {fileID: 4540666289719004817, guid: 856a9e93ce495e0478afad84364f10cd, type: 3}
       propertyPath: m_RootOrder
       value: 1
@@ -4145,7 +4141,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1048124772, guid: 317fb0c86611b9945beba690bbd3188e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: GameManager, Assembly-CSharp
+      value: GameManager, AirSurfer.Runtime
       objectReference: {fileID: 0}
     - target: {fileID: 1048124772, guid: 317fb0c86611b9945beba690bbd3188e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -4173,7 +4169,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1412474453, guid: 317fb0c86611b9945beba690bbd3188e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: GameManager, Assembly-CSharp
+      value: GameManager, AirSurfer.Runtime
       objectReference: {fileID: 0}
     - target: {fileID: 1412474453, guid: 317fb0c86611b9945beba690bbd3188e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName

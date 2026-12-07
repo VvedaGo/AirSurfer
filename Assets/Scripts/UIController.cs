@@ -1,32 +1,55 @@
+using AirSurfer;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UIController : MonoBehaviour
+public sealed class UIController : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _amountBoard;
     [SerializeField] private Slider _levelProgress;
     [SerializeField] private GameObject _loseView;
     [SerializeField] private GameObject _winView;
 
-    public void ChangeCountBoards(int count)
+    public void ResetRun(int initialBoards)
     {
-        _amountBoard.text = count.ToString();
+        ShowBoardCount(initialBoards);
+
+        if (_levelProgress != null)
+        {
+            _levelProgress.interactable = false;
+            _levelProgress.minValue = 0f;
+            _levelProgress.maxValue = 1f;
+            _levelProgress.SetValueWithoutNotify(0f);
+        }
+
+        SetPanels(false, false);
     }
-    public void SetLenghtLevel(float amoung)
+
+    public void ShowBoardCount(int count)
     {
-        _levelProgress.maxValue = amoung;
+        if (_amountBoard != null)
+            _amountBoard.text = count.ToString();
     }
-    public void ChangeLevelProgress(float distanse)
+
+    public void ShowProgress(float progress)
     {
-        _levelProgress.value =_levelProgress.maxValue - distanse;
+        if (_levelProgress != null)
+            _levelProgress.SetValueWithoutNotify(Mathf.Clamp01(progress));
     }
-    public void OpenLosePanel()
+
+    public void ShowResult(RunOutcome outcome)
     {
-        _loseView.SetActive(true);
+        if (outcome == RunOutcome.Won)
+            ShowProgress(1f);
+
+        SetPanels(outcome == RunOutcome.Lost, outcome == RunOutcome.Won);
     }
-    public void OpenWinPanel()
+
+    private void SetPanels(bool lost, bool won)
     {
-        _winView.SetActive(true);
+        if (_loseView != null)
+            _loseView.SetActive(lost);
+        if (_winView != null)
+            _winView.SetActive(won);
     }
 }
