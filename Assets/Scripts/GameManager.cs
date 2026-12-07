@@ -1,45 +1,73 @@
+using AirSurfer;
 using UnityEngine;
 
 [RequireComponent(typeof(LevelManager))]
-public class GameManager : MonoBehaviour
+public sealed class GameManager : MonoBehaviour
 {
     [SerializeField] private Player _player;
     [SerializeField] private UIController _uiController;
     [SerializeField] private Transform _finish;
 
     private LevelManager _levelManager;
-    private void Start()
+    private CourseProgress _progress;
+    private RunOutcome _outcome;
+    private bool _navigating;
+
+    private void Awake()
     {
         _levelManager = GetComponent<LevelManager>();
-        _uiController.SetLenghtLevel(Vector3.Distance(_player.transform.position,_finish.position));
-    }
-    private void FixedUpdate()
-    {
-        _uiController.ChangeLevelProgress(Vector3.Distance(SameToFinishPositionPlayer(),_finish.position));
     }
 
-    private Vector3 SameToFinishPositionPlayer()
+    private void Start()
     {
-        Vector3 position = _finish.position;
-        return new Vector3(_player.transform.position.x, position.y, position.z);
+        if (_player == null || _uiController == null || _finish == null)
+        {
+            Debug.LogError("AirSurfer GameManager requires a Player, UIController and finish.", this);
+            enabled = false;
+            return;
+        }
+
+        _progress = new CourseProgress(_player.ForwardPosition, _finish.position.x);
+        _player.BoardCountChanged += _uiController.ShowBoardCount;
+        _uiController.ResetRun(_player.BoardCount);
     }
 
+    private void LateUpdate()
+    {
+        if (_outcome == RunOutcome.Running && _progress != null)
+            _uiController.ShowProgress(_progress.At(_player.ForwardPosition));
+    }
+
+    private void OnDestroy()
+    {
+        if (_player != null && _uiController != null)
+            _player.BoardCountChanged -= _uiController.ShowBoardCount;
+    }
+
+    // Called by the existing scene buttons.
     public void OpenNextLevel()
     {
-        Time.timeScale = 1f;
-        _levelManager.Next();
+        if (!_navigating && _outcome == RunOutcome.Won)
+            _navigating = _levelManager.TryOpenNext();
     }
+
     public void RefreshLevel()
     {
-        Time.timeScale = 1f;
-       _levelManager.Refresh();
+        if (!_navigating)
+            _navigating = _levelManager.TryRestart();
     }
-    public void LoseLevel()
+
+    public void LoseLevel() => FinishRun(RunOutcome.Lost);
+
+    public void Win() => FinishRun(RunOutcome.Won);
+
+    private void FinishRun(RunOutcome outcome)
     {
-     _uiController.OpenLosePanel();
-    }
-    public void Win()
-    {
-        _uiController.OpenWinPanel();
+        if (_outcome != RunOutcome.Running || _player == null || _uiController == null)
+            return;
+
+        _outcome = outcome;
+        _player.StopRun();
+        _uiController.ShowResult(outcome);
     }
 }

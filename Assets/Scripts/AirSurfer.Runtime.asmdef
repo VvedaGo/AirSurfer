@@ -1,0 +1,4 @@
+{
+    "name": "AirSurfer.Runtime",
+    "references": ["Unity.TextMeshPro", "UnityEngine.UI"]
+}

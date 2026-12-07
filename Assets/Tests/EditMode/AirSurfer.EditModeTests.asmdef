@@ -1,0 +1,6 @@
+{
+    "name": "AirSurfer.EditModeTests",
+    "references": ["AirSurfer.Runtime"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}
